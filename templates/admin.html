@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Админка — заявки</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles.css') }}"
+    />
+  </head>
+  <body>
+    <main class="admin-page container">
+      <div class="admin-header">
+        <div>
+          <span class="hero__badge">Панель заявок</span>
+          <h1>Все заявки с сайта</h1>
+          <p class="admin-header__text">
+            Здесь отображаются все заявки, отправленные через форму на сайте.
+          </p>
+        </div>
+        <a href="{{ url_for('index') }}" class="button button--secondary">
+          На главную
+        </a>
+      </div>
+
+      {% if applications %}
+      <div class="admin-table-wrapper">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Дата</th>
+              <th>ФИО</th>
+              <th>Телефон</th>
+              <th>Telegram</th>
+              <th>Email</th>
+              <th>Формат</th>
+              <th>Комментарий</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for application in applications %}
+            <tr>
+              <td>{{ application.id }}</td>
+              <td>{{ application.created_at }}</td>
+              <td>{{ application.full_name }}</td>
+              <td>{{ application.phone }}</td>
+              <td>{{ application.telegram or "—" }}</td>
+              <td>{{ application.email or "—" }}</td>
+              <td>{{ application.course_type }}</td>
+              <td>{{ application.message or "—" }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="admin-empty">
+        <h2>Пока заявок нет</h2>
+        <p>Как только кто-то отправит форму, заявка появится здесь.</p>
+      </div>
+      {% endif %}
+    </main>
+  </body>
+</html>

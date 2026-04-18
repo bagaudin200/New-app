@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Преподаватель английского языка</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles.css') }}"
+    />
+  </head>
+  <body>
+    <header class="hero">
+      <div class="container">
+        <div class="hero__content">
+          <span class="hero__badge">Английский с результатом</span>
+          <h1>Индивидуальные и групповые занятия по английскому языку</h1>
+          <p class="hero__text">
+            Меня зовут Багаудин. Я преподаватель английского языка с опытом
+            более 5 лет. Помогаю ученикам уверенно говорить, понимать
+            грамматику и применять язык в реальной жизни.
+          </p>
+          <div class="hero__actions">
+            <a href="#contact-form" class="button button--primary"
+              >Оставить заявку</a
+            >
+            <a href="#prices" class="button button--secondary">Смотреть цены</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="features container">
+        <div class="section-title">
+          <h2>Почему выбирают мои занятия</h2>
+          <p>
+            Уроки строятся с учетом уровня, целей и комфортного темпа обучения.
+          </p>
+        </div>
+
+        <div class="features__grid">
+          <article class="card">
+            <h3>5 лет опыта</h3>
+            <p>
+              Работаю с учениками разного возраста и уровня подготовки: от
+              начинающих до уверенных пользователей языка.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Практический подход</h3>
+            <p>
+              На уроках делаем упор на разговорную практику, понимание речи и
+              реальное использование английского.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Понятная система</h3>
+            <p>
+              Объясняю сложные темы простым языком, даю четкую структуру и
+              поддержку на каждом этапе обучения.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section class="pricing" id="prices">
+        <div class="container">
+          <div class="section-title section-title--light">
+            <h2>Стоимость обучения</h2>
+            <p>Выберите удобный формат занятий.</p>
+          </div>
+
+          <div class="pricing__grid">
+            <article class="price-card">
+              <h3>Индивидуальное обучение</h3>
+              <p class="price-card__value">790 ₽</p>
+              <p>
+                Персональная программа обучения, полное внимание преподавателя и
+                работа под ваши цели.
+              </p>
+            </article>
+            <article class="price-card">
+              <h3>Групповое обучение</h3>
+              <p class="price-card__value">590 ₽</p>
+              <p>
+                Занятия в мини-группе, живое общение, практика диалогов и
+                комфортная атмосфера.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="contact container" id="contact-form">
+        <div class="contact__intro">
+          <div class="section-title section-title--left">
+            <h2>Записаться на занятие</h2>
+            <p>
+              Заполните форму, и я свяжусь с вами, чтобы обсудить формат,
+              расписание и цели обучения.
+            </p>
+          </div>
+        </div>
+
+        <form class="form" action="{{ url_for('submit') }}" method="post">
+          <div class="form__grid">
+            <label class="form__field">
+              <span>ФИО</span>
+              <input
+                type="text"
+                name="full_name"
+                placeholder="Иванов Иван Иванович"
+                required
+              />
+            </label>
+
+            <label class="form__field">
+              <span>Номер телефона</span>
+              <input
+                type="tel"
+                name="phone"
+                placeholder="+7 (900) 123-45-67"
+                required
+              />
+            </label>
+
+            <label class="form__field">
+              <span>Telegram</span>
+              <input
+                type="text"
+                name="telegram"
+                placeholder="@username"
+              />
+            </label>
+
+            <label class="form__field">
+              <span>Email</span>
+              <input
+                type="email"
+                name="email"
+                placeholder="example@mail.ru"
+              />
+            </label>
+
+            <label class="form__field">
+              <span>Формат занятий</span>
+              <select name="course_type" required>
+                <option value="">Выберите формат</option>
+                <option value="Индивидуальное обучение">
+                  Индивидуальное обучение — 790 ₽
+                </option>
+                <option value="Групповое обучение">
+                  Групповое обучение — 590 ₽
+                </option>
+              </select>
+            </label>
+
+            <label class="form__field form__field--full">
+              <span>Комментарий</span>
+              <textarea
+                name="message"
+                rows="5"
+                placeholder="Расскажите о вашем уровне английского, целях или удобном времени для занятий"
+              ></textarea>
+            </label>
+          </div>
+
+          <button type="submit" class="button button--primary button--full">
+            Отправить заявку
+          </button>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

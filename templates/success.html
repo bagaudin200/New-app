@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Заявка отправлена</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles.css') }}"
+    />
+  </head>
+  <body>
+    <main class="success-page">
+      <div class="success-card">
+        <span class="success-card__badge">Спасибо!</span>
+        <h1>Ваша заявка успешно отправлена</h1>
+        <p>
+          Я свяжусь с вами в ближайшее время, чтобы обсудить формат занятий и
+          удобное расписание.
+        </p>
+
+        <div class="success-card__details">
+          <h2>Данные заявки</h2>
+          <ul>
+            <li><strong>ФИО:</strong> {{ form_data.full_name or "Не указано" }}</li>
+            <li><strong>Телефон:</strong> {{ form_data.phone or "Не указано" }}</li>
+            <li><strong>Telegram:</strong> {{ form_data.telegram or "Не указано" }}</li>
+            <li><strong>Email:</strong> {{ form_data.email or "Не указано" }}</li>
+            <li>
+              <strong>Формат:</strong> {{ form_data.course_type or "Не указано" }}
+            </li>
+            <li>
+              <strong>Комментарий:</strong> {{ form_data.message or "Не указано" }}
+            </li>
+          </ul>
+        </div>
+
+        <a href="{{ url_for('index') }}" class="button button--primary">
+          Вернуться на главную
+        </a>
+      </div>
+    </main>
+  </body>
+</html>
